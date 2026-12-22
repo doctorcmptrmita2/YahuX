@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101315" />
+    <title>YahuX Cloud</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong><i>Y</i> YahuX <small>CLOUD</small></strong
+        ><span id="connection">Özel erişim</span
+        ><button id="logout" hidden>Çıkış</button>
+      </div>
+    </header>
+    <main>
+      <section id="gate">
+        <small>YAZILIM ATÖLYESİ</small>
+        <h1>Görevlerine bağlan</h1>
+        <p>
+          Kendi sunucundaki model çağrılarını, testleri ve harcamaları izle.
+        </p>
+        <form id="login">
+          <label
+            ><span id="credential">Panel erişim anahtarı</span
+            ><input
+              id="token"
+              required
+              type="password"
+              autocomplete="off"
+              placeholder="64 karakterlik anahtar" /></label
+          ><button class="primary">Bağlan →</button>
+          <p role="alert" id="loginError"></p>
+        </form>
+      </section>
+      <div id="desk" hidden>
+        <div class="title">
+          <h1>Görevler</h1>
+          <button class="primary" id="add">＋ Yeni görev</button>
+        </div>
+        <div class="metrics">
+          <div>Çalışıyor<b id="active"></b></div>
+          <div>Başarılı<b id="passed"></b></div>
+          <div>Model çağrısı<b id="count"></b></div>
+          <div>Bildirilen ücret<b id="cost"></b></div>
+        </div>
+        <p id="scope"></p>
+        <div class="layout">
+          <section class="rail">
+            <div class="tabs">
+              <button id="all" aria-pressed="true">Tümü</button
+              ><button id="live" aria-pressed="false">Çalışanlar</button>
+            </div>
+            <div id="jobs"></div>
+          </section>
+          <section id="detail"></section>
+        </div>
+      </div>
+    </main>
+    <dialog id="newJob">
+      <form id="task">
+        <div class="title">
+          <h2>Yeni görev</h2>
+          <button type="button" id="cancel" aria-label="Kapat">✕</button>
+        </div>
+        <label
+          >Sunucudaki proje kopyası<select id="project" required></select
+        ></label>
+        <label class="check"
+          ><input type="checkbox" id="checkOnly" /> Yalnızca test çalıştır ·
+          Model kullanma</label
+        >
+        <div id="modelOptions">
+          <label
+            >Görev<textarea
+              id="request"
+              rows="4"
+              maxlength="4000"
+              required
+              placeholder="Hangi değişikliği yapalım?"
+            ></textarea>
+          </label>
+          <label class="check"
+            ><input type="checkbox" id="repair" /> Önce test et, hata varsa
+            düzelt</label
+          >
+          <label
+            >Bu görev için OpenRouter anahtarı<input
+              type="password"
+              id="apiKey"
+              placeholder="sk-or-…"
+              autocomplete="off"
+              required
+          /></label>
+          <p>
+            Görev ve kod model sağlayıcılarına gider. Anahtar işlem belleğinde
+            kullanılır. En fazla 24 çağrı ve 3 düzeltme turu. Bildirilen ücret
+            0,35 USD’ye ulaşırsa yeni istekler durur. Son istek sınırı aşabilir.
+          </p>
+        </div>
+        <p id="error" role="alert"></p>
+        <button id="start" class="primary">Ücretli görevi başlat →</button>
+      </form>
+    </dialog>
+  </body>
+</html>

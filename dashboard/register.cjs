@@ -1,0 +1,15 @@
+// Explicitly register a single immutable source snapshot. Run locally on the VDS.
+const fs = require('node:fs')
+const { root, data, write } = require('./summary.cjs')
+const { scan } = require('../agent')
+const npm = require('../npm-cloud')
+const [name, dir, confirm] = process.argv.slice(2)
+if (!/^[a-zA-Z0-9_-]{1,48}$/.test(name || '') || !dir)
+  throw Error('Expected project-name and directory')
+const files = [...scan(fs.realpathSync(dir))],
+  lock = npm.lock(dir)
+if (!files.some(([f]) => /\.test\.[cm]?js$|(^|\/)test\//.test(f)))
+  throw Error('Missing Node tests')
+npm.manifest(new Map(files).get('package.json'), lock)
+console.log(files.map(([f]) => f).join('\n'), lock ? '\npackage-lock.json' : '')
+if (confirm === '--save') write(data + '/projects/' + name, { files, lock })

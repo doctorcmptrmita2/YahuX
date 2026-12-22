@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@deepseek-ai/dsh": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-sdk-client": "^0.3.0-rc.4",
+    "pnpm": "^10.34.10"
+  }
+}

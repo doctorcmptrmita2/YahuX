@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>com.yahux.resume</string>
+<key>RunAtLoad</key><true/>
+<key>LimitLoadToSessionType</key><string>Aqua</string>
+<key>ProgramArguments</key>
+<array>
+<string>/bin/sh</string>
+<string>-c</string>
+<string>for marker in "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/jobs/"*/pending "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/cloud/"*/pending; do
+  if [ -f "$marker" ]; then
+    /usr/bin/open -g -n -b com.microsoft.VSCode --args --new-window || /usr/bin/open -g -n -a "$HOME/Downloads/Visual Studio Code.app" --args --new-window
+    exit $?
+  fi
+done</string>
+</array>
+</dict></plist>

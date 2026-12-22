@@ -1,0 +1,296 @@
+:root {
+  color-scheme: dark;
+  --mint: #82edb8;
+  --muted: #9ca9ae;
+  --line: #2b3438;
+  --card: #181e21;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #101315;
+  color: #eff5f5;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+main,
+.bar {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.title,
+strong,
+.row,
+.tabs,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  min-height: 72px;
+}
+.bar strong {
+  font-size: 21px;
+  letter-spacing: -0.8px;
+  margin-right: auto;
+}
+i {
+  font: 900 23px system-ui;
+  color: #102522;
+  background: linear-gradient(135deg, #d4ff97, #4fe3ba);
+  border-radius: 10px;
+  padding: 0 10px;
+}
+small {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 1.6px;
+  color: var(--mint);
+}
+.title,
+.row {
+  justify-content: space-between;
+}
+.title {
+  margin: 25px 0 18px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -1.1px;
+}
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #111618;
+  padding: 11px 14px;
+}
+button {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 14px;
+}
+button:hover,
+button.selected {
+  border-color: var(--mint);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+input:not([type='checkbox']),
+select,
+textarea,
+form .primary {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 6px;
+}
+label {
+  display: block;
+  margin: 16px 0;
+}
+.primary {
+  background: var(--mint);
+  color: #102522;
+  border: 0;
+}
+p,
+.bar span,
+.row span,
+.metrics,
+.job span {
+  color: var(--muted);
+  font-size: 13px;
+}
+p {
+  margin: 10px 0 16px;
+}
+#gate,
+dialog {
+  max-width: 460px;
+  width: 100%;
+  margin: 10vh auto;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+#gate h1 {
+  margin-top: 10px;
+}
+dialog {
+  width: min(94%, 480px);
+  margin: auto;
+  max-height: 94dvh;
+}
+dialog .title {
+  margin: 0;
+}
+dialog::backdrop {
+  background: #000a;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.metrics div,
+#detail,
+.job {
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.metrics b {
+  display: block;
+  color: white;
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+.metrics div:last-child b,
+.ok,
+.bar .online {
+  color: var(--mint);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+.tabs button {
+  padding: 7px 14px;
+  border-radius: 24px;
+}
+[aria-pressed='true'],
+.selected {
+  background: #203b33;
+  color: var(--mint);
+}
+.job {
+  width: 100%;
+  text-align: left;
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.job.selected {
+  background: #172c26;
+}
+#detail {
+  padding: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 14px;
+}
+.row span {
+  flex: none;
+  text-align: right;
+}
+h3 {
+  margin: 22px 0 10px;
+  font-size: 16px;
+}
+[role='alert'],
+.bad {
+  color: #ffb69f;
+}
+.running {
+  color: #94c9ff;
+}
+#detail small {
+  display: block;
+  margin-bottom: 8px;
+}
+#detail h2 {
+  font-size: 22px;
+}
+#connection {
+  font-size: 12px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metrics div {
+    padding: 12px;
+  }
+  .metrics b {
+    font-size: 22px;
+  }
+  .layout {
+    display: block;
+  }
+  .bar strong {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .bar small {
+    font-size: 9px;
+  }
+  #jobs {
+    display: flex;
+    gap: 8px;
+    overflow: auto;
+    padding-bottom: 12px;
+  }
+  .job {
+    min-width: 225px;
+    width: auto;
+    padding: 12px;
+  }
+  #detail {
+    padding: 15px;
+  }
+  .row {
+    font-size: 13px;
+  }
+  .bar button {
+    padding: 7px;
+  }
+  .bar {
+    min-height: 60px;
+  }
+  #gate,
+  dialog {
+    padding: 19px;
+  }
+  .bar {
+    gap: 5px;
+  }
+  #connection {
+    max-width: 98px;
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "name": "yahux",
+  "displayName": "YahuX",
+  "publisher": "yahux-local",
+  "version": "0.9.1",
+  "description": "OpenRouter ile çok modelli yazılım atölyesi",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.js",
+  "categories": [
+    "Machine Learning"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "yahux",
+          "title": "YahuX",
+          "icon": "mark.svg"
+        }
+      ]
+    },
+    "views": {
+      "yahux": [
+        {
+          "type": "webview",
+          "id": "yahux.studio",
+          "name": "Yazılım Atölyesi"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "yahux.open",
+        "title": "YahuX: Atölyeyi Aç"
+      },
+      {
+        "command": "yahux.key",
+        "title": "YahuX: OpenRouter Anahtarını Kaydet"
+      },
+      {
+        "command": "yahux.remove",
+        "title": "YahuX: Anahtarı Sil"
+      },
+      {
+        "command": "yahux.attach",
+        "title": "YahuX: Seçimi Atölyeye Ekle"
+      },
+      {
+        "command": "yahux.stopBackground",
+        "title": "YahuX: Arka Plan Görevini Durdur"
+      },
+      {
+        "command": "yahux.clearBackground",
+        "title": "YahuX: Arka Plan Kaydını Sil"
+      },
+      {
+        "command": "yahux.resume",
+        "title": "YahuX: Bekleyen Görevleri Sürdür"
+      },
+      {
+        "command": "yahux.syncCloud",
+        "title": "YahuX: Bulutu eşitle ve kayıtları göster"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "yahux.attach",
+          "when": "editorHasSelection",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "YahuX",
+      "properties": {
+        "yahux.models": {
+          "type": "object",
+          "scope": "application",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Rol kimliğine göre OpenRouter modeli. Örnek { \"code\": \"qwen/qwen3-coder-next\" }. Roller: plan, code, refactor, review, test, explain, debug, qwen."
+        },
+        "yahux.testCommand": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "description": "Test programı ve argümanları. Örnek [\"npm\",\"test\"]. Boşsa otomatik."
+        },
+        "yahux.sshHost": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Kendi VDS sunucunuzun SSH yapılandırmasındaki Host takma adı. Boşsa bulut kapalıdır."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test.js dashboard/test.cjs"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doctorcmptrmita2/YahuX.git"
+  }
+}
