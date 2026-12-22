@@ -45,7 +45,7 @@ async function handle(m) {
     throw Error()
   if (active.size || list().some((j) => j.mobile && !j.done))
     return { error: 'Bir panel görevi zaten çalışıyor.' }
-  const { files, lock } = read(projects + m.project)
+  const { files, lock, epoch } = read(projects + m.project)
   const id = crypto.randomBytes(16).toString('hex')
   active.add(id)
   try {
@@ -63,6 +63,8 @@ async function handle(m) {
                 ? 'Testleri düzelt'
                 : 'Geliştirme görevi',
           mobile: true,
+          epoch,
+          source: require('../snapshot').manifest(files, lock).digest,
         },
       ),
     )

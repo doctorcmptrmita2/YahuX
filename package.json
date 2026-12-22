@@ -2,7 +2,7 @@
   "name": "yahux",
   "displayName": "YahuX",
   "publisher": "yahux-local",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "OpenRouter ile çok modelli yazılım atölyesi",
   "engines": {
     "vscode": "^1.100.0"
@@ -67,6 +67,18 @@
       {
         "command": "yahux.syncCloud",
         "title": "YahuX: Bulutu eşitle ve kayıtları göster"
+      },
+      {
+        "command": "yahux.linkMobile",
+        "title": "YahuX: Panel projesini eşleştir"
+      },
+      {
+        "command": "yahux.unlinkMobile",
+        "title": "YahuX: Mobil eşleştirmeyi kaldır"
+      },
+      {
+        "command": "yahux.syncMobile",
+        "title": "YahuX: Mobil görevleri eşitle ve kayıtları göster"
       }
     ],
     "menus": {
@@ -109,7 +121,7 @@
     }
   },
   "scripts": {
-    "test": "node --test test.js dashboard/test.cjs"
+    "test": "node --test test.js dashboard/test.cjs mobile-test.cjs"
   },
   "activationEvents": [
     "onStartupFinished"

@@ -74,6 +74,13 @@ function project(files) {
   return root
 }
 async function main() {
+  if(mode==='mobile'){
+   const input=await read(process.stdin)
+   if(input.length>2048)throw Error('limit')
+   const result=require('./dashboard/mobile.cjs').rpc(JSON.parse(input))
+   process.stdout.write(JSON.stringify(result))
+   return
+  }
   if (mode === 'submit') {
     if (process.argv[4] !== 'isolated') {
       const run = spawnSync(

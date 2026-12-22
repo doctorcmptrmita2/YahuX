@@ -39,6 +39,8 @@ function summary(id, s, prev = {}) {
     packages: s.installation?.packages ?? prev.packages,
     changes: s.patch?.map(([name]) => name) || [],
     mobile: !!prev.mobile,
+    epoch: prev.epoch,
+    source: prev.source,
   }
 }
 function record(id, state) {
@@ -47,6 +49,14 @@ function record(id, state) {
   const prev = fs.existsSync(file)
     ? JSON.parse(fs.readFileSync(file))
     : undefined
-  write(file, summary(id, state, prev))
+  const entry = summary(id, state, prev)
+  if (entry.ok && entry.mobile && entry.epoch && state.patch?.length) {
+    try {
+      entry.syncReady = require('./mobile.cjs').advance(entry, state)
+    } catch {
+      entry.syncReady = false
+    }
+  }
+  write(file, entry)
 }
 module.exports = { summary, record, write, root, data }

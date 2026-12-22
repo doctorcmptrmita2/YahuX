@@ -85,3 +85,7 @@ Veri akışı için SECURITY.md, lisans için LICENSE dosyasına bakın.
 ## Cloud Dashboard
 
 Telefondan veya masaüstünden görevlere, model etkinliğine, test durumuna ve bildirilen ücretlere erişin. SSH tüneli veya isteğe bağlı HTTPS ve parola ile çalışan panelden sunucuya kayıtlı bir projede yeni iş başlatabilirsiniz. Panel kurulumu ve telefon bağlantısı için [Dashboard kurulum rehberi](dashboard/README.md) dosyasını okuyun.
+
+### Telefon görevlerini otomatik eşitleme
+
+Görev vermeden önce yerel klasörü açın ve **YahuX: Panel projesini eşleştir** komutunu kullanın. Bilgisayar kapalıyken VDS üzerinde testleri geçen ardışık değişiklikler birikir. VS Code açıldığında eklenti bunları SSH üzerinden alır. [macOS oturum açma ayarı ve çakışma yönetimi](dashboard/README.md#telefondan-verilen-görevleri-mace-aktarma)

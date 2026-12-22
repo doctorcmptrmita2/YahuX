@@ -12,6 +12,7 @@ install -d -m 700 "$root/jobs/dashboard" "$root/jobs/dashboard/projects" "$root/
 for f in dashboard/*.cjs dashboard/*.js dashboard/*.css dashboard/*.html;do
  install -m 644 "$f" "$root/dashboard/"
 done
+install -m 644 snapshot.js "$root/snapshot.js"
 install -m 644 remote.cjs "$root/remote.cjs"
 if ! test -f "$root/jobs/dashboard/token";then
  (umask 077; /usr/bin/node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" >"$root/jobs/dashboard/token")

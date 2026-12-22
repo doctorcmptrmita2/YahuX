@@ -23,7 +23,7 @@ node /opt/yahux/dashboard/register.cjs shop /srv/projects/shop
 sudo node /opt/yahux/dashboard/register.cjs shop /srv/projects/shop --save
 ```
 
-Proje adı harf, rakam, alt çizgi ve tire içerebilir. Aynı adla kaydetmek eski kopyayı değiştirir. Kayıtlı kopya her görevde başlangıç noktasıdır. Onaylanmış yeni sürümü kullanmak için kaydı yenileyin.
+Proje adı harf, rakam, alt çizgi ve tire içerebilir. Aynı adla kaydetmek eski kopyayı değiştirir. Eşleştirilmemiş projelerde her görev kayıtlı kopyadan başlar. Yeniden kayıt eski eşleştirmeleri geçersiz kılar.
 
 ## Telefonda ve masaüstünde bağlantı
 
@@ -44,7 +44,7 @@ ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:18741:127.0.0.1:18741 dashboard
 - **Yalnızca test çalıştır** seçeneği OpenRouter çağrısı yapmaz.
 - Model kullanmak için görev metnini ve görev süresince kullanılacak OpenRouter anahtarını girin. **Önce test et** açıkken testler geçiyorsa uygulama kodu değişmeyebilir. Yeni özellik geliştirmede bu seçeneği kapalı tutun.
 - Aynı anda bir panel görevi çalışır. VS Code işlerini de panelde izleyebilirsiniz. VS Code ile başlayan işlerin sonuçları bağlı bilgisayara eşitlenir.
-- Panelde oluşturulan işlerde başarılı dosyalar **Değişiklikleri indir** ile JSON olarak alınır. Bu dosyalar Mac’e otomatik yazılmaz. Değişiklikleri inceleyip kendiniz birleştirin. Test çıktısı, kaynak kopyası ve sonuçlar sunucuda tutulur. Gereksiz kayıtları yönetici olarak temizleyin.
+- Panelde oluşturulan işlerde başarılı dosyalar **Değişiklikleri indir** ile JSON olarak alınır. Otomatik aktarım için görevi vermeden önce projeyi eşleştirin. Test çıktısı, kaynak kopyası ve sonuçlar sunucuda tutulur. Gereksiz kayıtları yönetici olarak temizleyin.
 - Oturumu kapatmak çalışan görevi durdurmaz. Paneli kapatmak için `sudo systemctl disable --now yahux-web yahux-bridge` kullanın. Bu komut daha önce teslim edilmiş görevleri etkilemez.
 
 Erişim anahtarını yenilemek için sunucuda yönetici olarak yeni bir anahtar oluşturup web hizmetini yeniden başlatın.
@@ -77,3 +77,22 @@ sudo systemctl restart yahux-web
 2. `scripts/nginx-https.conf.example` içindeki tüm örnek alan adlarını değiştirin. HTTP doğrulama dizinini ve sertifika yollarını kontrol edin. Sertifika yoksa önce yalnızca 80 numaralı port bloğunu etkinleştirin. Webroot doğrulaması ile sertifika aldıktan sonra 443 bloğunu ekleyin. Sunucu yapılandırmasını `nginx -t` ile doğrulayın ve Nginx'i yeniden yükleyin. Otomatik sertifika yenilemesini ve yenileme sonrası yeniden yüklemeyi yapılandırın.
 3. Nginx, istemciden gelen Authorization başlığını silmeli ve X-Forwarded-Proto değerini daima https olarak ayarlamalıdır. HTTP bağlantısından API sunmayın. TLS oturumunda yalnızca parolayla oluşturulan sekiz saatlik oturum çerezi kabul edilir. Hizmet yeniden başlatıldığında oturumlar sonlanır. Giriş isteği hız sınırı Nginx örneğindedir.
 4. Geçerli HTTPS adresini telefonda açın ve panel parolasını girin. OpenRouter anahtarını yalnızca ücretli görev formunda kullanın. Giriş yapmadan /api/jobs adresinin 401 döndürdüğünü denetleyin.
+
+## Telefondan verilen görevleri Mac’e aktarma
+
+1. Eklentiyi ve sunucuyu birlikte güncelleyin. Mevcut varsayılan kurulumda etkin görevler bittikten sonra depo kökünden `sudo install -m 755 scripts/ssh-command.sh /opt/yahux/ssh-command.sh` ve `sudo sh scripts/dashboard.sh` çalıştırın.
+2. Sunucuya yukarıdaki adımlarla projeyi kaydedin. VS Code kullanıcı ayarlarında `yahux.sshHost` için parola sormadan bağlanan SSH takma adını girin. Yerel klasörü açıp **YahuX: Panel projesini eşleştir** komutuyla aynı projeyi seçin. Taranan dosyalar ve npm kilidi başlangıçta eşleşmelidir.
+3. Telefondan panelde bu projeye görev verin. Testleri geçen ve başlangıç kopyası hâlâ güncel olan değişiklikler sunucudaki proje kopyasını ilerletir. Sonraki görevi önceki tamamlandıktan sonra verin. Eşzamanlı başlayan görevlerin sonuçları otomatik birleştirilmez.
+4. Eklenti açılışta ve her 30 saniyede SSH üzerinden kontrol eder. Mac kapalıyken tamamlanan ardışık işlerin birikmiş sonucu alınır. Yerel değişiklikler sunucuya yüklenmez. Çakışmada **YahuX: Mobil görevleri eşitle ve kayıtları göster** komutuyla kaydı açıp değişiklikleri inceleyin. Yerel klasörde kurulum ve test komutları otomatik çalışmaz.
+
+macOS’ta standart VS Code profilinin kullanıcı oturumu açılınca başlaması için depo kökünde şu komutları çalıştırın.
+
+```sh
+mkdir -p "$HOME/Library/LaunchAgents"
+plist="$HOME/Library/LaunchAgents/com.yahux.resume.plist"
+install -m 644 com.yahux.resume.plist "$plist"
+launchctl bootout "gui/$(id -u)/com.yahux.resume" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$plist"
+```
+
+**YahuX: Mobil eşleştirmeyi kaldır** bu cihazda aktarımı durdurur. Sunucu kopyası sonraki başarılı görevlerle ilerlemeye devam eder. Yeni bir başlangıç için projeyi yeniden kaydedin ve cihazları tekrar eşleştirin.

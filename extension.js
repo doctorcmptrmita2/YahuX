@@ -39,26 +39,28 @@ function activate(ctx) {
     if (candidates.length) watch(candidates[0].dir)
   }
   const cloud = require('./cloud')
+  const mobile = require('./mobile')
   let checking = false,
     lastWarning = ''
   async function sync() {
     if (checking) return
     checking = true
     try {
-      await cloud.poll(
-        storage,
-        (message, failed) => {
-          if (failed && lastWarning === message) return
-          if (failed) lastWarning = message
-          if (failed) win.showWarningMessage(message)
-          else win.showInformationMessage(message)
-          send({ status: message })
-        },
-        (root) =>
-          v.workspace.textDocuments.some(
-            (d) => d.isDirty && d.uri.fsPath.startsWith(root + '/'),
-          ),
-      )
+      for (const source of [cloud, mobile])
+        await source.poll(
+          storage,
+          (message, failed) => {
+            if (failed && lastWarning === message) return
+            if (failed) lastWarning = message
+            if (failed) win.showWarningMessage(message)
+            else win.showInformationMessage(message)
+            send({ status: message })
+          },
+          (root) =>
+            v.workspace.textDocuments.some(
+              (d) => d.isDirty && d.uri.fsPath.startsWith(root + '/'),
+            ),
+        )
     } finally {
       checking = false
     }
@@ -72,6 +74,68 @@ function activate(ctx) {
         if (fs.existsSync(folder))
           return v.commands.executeCommand('revealFileInOS', v.Uri.file(folder))
         win.showInformationMessage('YahuX bulut görevi bulunamadı.')
+      }),
+    )
+    ctx.subscriptions.push(
+      v.commands.registerCommand('yahux.linkMobile', async () => {
+        try {
+          if (!v.workspace.isTrusted) throw Error('Güvenilir bir proje aç.')
+          const folders = v.workspace.workspaceFolders || []
+          const target =
+            folders.length === 1
+              ? folders[0]
+              : await win.showWorkspaceFolderPick()
+          if (!target || target.uri.scheme !== 'file') return
+          const root = fs.realpathSync(target.uri.fsPath)
+          const host = cloud.validateHost(
+            v.workspace.getConfiguration('yahux').get('sshHost'),
+          )
+          const project = await win.showQuickPick(
+            await mobile.request(host, { action: 'list' }),
+            { title: 'YahuX · Panel projesini seç' },
+          )
+          if (!project) return
+          const yes = await win.showWarningMessage(
+            'Mobil görevler bu klasöre otomatik yazılsın mı?',
+            {
+              modal: true,
+              detail:
+                host +
+                ' · ' +
+                project +
+                ' → ' +
+                root +
+                '\nTestlerden geçen yeni sürümler VDS’de birikir. VS Code açıldığında eşitlenir. Yerel değişiklik varsa eşitleme durur.',
+            },
+            'Eşleştir',
+          )
+          if (!yes) return
+          await mobile.pair(storage, root, host, project)
+          win.showInformationMessage('Mobil eşitleme etkin · ' + project)
+        } catch (e) {
+          win.showErrorMessage(e.message)
+        }
+      }),
+      v.commands.registerCommand('yahux.unlinkMobile', async () => {
+        const choices = mobile
+          .links(storage)
+          .map((l) => ({ label: l.project, description: l.root, root: l.root }))
+        if (!choices.length)
+          return win.showInformationMessage('Eşleşmiş mobil proje yok.')
+        const selected = await win.showQuickPick(choices, {
+          title: 'Yerel otomatik eşitlemeyi durdur',
+        })
+        if (selected) {
+          mobile.unlink(storage, selected.root)
+          win.showInformationMessage('Mobil eşitleme durdu.')
+        }
+      }),
+      v.commands.registerCommand('yahux.syncMobile', async () => {
+        await sync()
+        const folder = require('node:path').join(storage, 'mobile')
+        if (fs.existsSync(folder))
+          return v.commands.executeCommand('revealFileInOS', v.Uri.file(folder))
+        win.showInformationMessage('Önce panel projesini eşleştir.')
       }),
     )
     if (ctx.extensionMode === v.ExtensionMode.Production) {

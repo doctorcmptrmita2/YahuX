@@ -128,6 +128,10 @@ function render({ jobs, projects }) {
     )
   if (j.changes.length)
     box.append(row('Değişen dosyalar', j.changes.length + ' dosya'))
+  if (j.syncReady === true)
+    box.append(row('Bilgisayara eşitleme', 'İndirmeye hazır'))
+  if (j.syncReady === false)
+    box.append(row('Otomatik eşitleme', 'İnceleme gerekli'))
   if (j.ok && j.mobile && j.changes.length) {
     const b = el('button', 'Değişiklikleri indir ↓')
     b.onclick = async () => {

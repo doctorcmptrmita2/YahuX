@@ -16,7 +16,7 @@ function validateHost(host) {
 }
 function remote(op, id, input, host) {
   validateHost(host)
-  if (!['submit', 'status', 'clean'].includes(op) || !/^[a-f0-9]{32}$/.test(id))
+  if (!['submit', 'status', 'clean','mobile'].includes(op) || !/^[a-f0-9]{32}$/.test(id))
     throw Error('Geçersiz bulut işlemi')
   return new Promise((resolve, reject) => {
     const child = execFile(

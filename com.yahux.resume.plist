@@ -8,7 +8,7 @@
 <array>
 <string>/bin/sh</string>
 <string>-c</string>
-<string>for marker in "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/jobs/"*/pending "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/cloud/"*/pending; do
+<string>for marker in "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/jobs/"*/pending "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/cloud/"*/pending "$HOME/Library/Application Support/Code/User/globalStorage/yahux-local.yahux/mobile/"*/link.json; do
   if [ -f "$marker" ]; then
     /usr/bin/open -g -n -b com.microsoft.VSCode --args --new-window || /usr/bin/open -g -n -a "$HOME/Downloads/Visual Studio Code.app" --args --new-window
     exit $?

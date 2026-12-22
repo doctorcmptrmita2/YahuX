@@ -9,3 +9,4 @@ runtime-deps/**
 .gitignore
 dashboard/**
 qwen-test.cjs
+mobile-test.cjs

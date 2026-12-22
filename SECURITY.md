@@ -13,3 +13,7 @@ Bu önizleme yalnızca sahibi olduğunuz, güvendiğiniz tek kullanıcılı geli
 HTTP hizmeti yalnızca 127.0.0.1 üzerinde çalışır. Portu doğrudan internete açmayın. Yetkili kullanıcılar kayıtlı projelerde ücretli iş başlatabilir ve panelde tamamlanan işlerin değişen dosyalarını indirebilir. Panel istemleri ve API anahtarları işlem belleğinden geçer. Model durumları, dosya adları, test sonuçları ve ücretler VDS'de kalır. Kayıtlı proje kopyalarını ve eski sonuçları gerektiğinde kaldırın. Bu sürüm çok kullanıcılı bir barındırma hizmeti değildir.
 
 HTTPS için yalnızca doğrulanmış bir TLS sonlandırıcısı kullanın. panel.example.org örneğinde olduğu gibi isteklerdeki Authorization başlığını kaldırın ve X-Forwarded-Proto başlığını sabitleyin. Tarayıcı ve sunucu arasına eklediğiniz proxy hizmetleri istek içeriğini okuyabilir.
+
+### Mobil eşitleme
+
+Yalnızca güvendiğiniz panel ve sunucuyla eşleştirin. Panel erişimi olan kişiler eşleşen klasörde kaynak kod değişikliğine yol açabilir. Testlerden geçen kodu çalıştırmadan önce inceleyin. Otomatik eşitleme sırasında diğer editörlerdeki kaydedilmemiş değişiklikler görülemeyebilir. Eşitleme kayıtları kaynak kod içerebilir. Bu kayıtları herkese açık paylaşmayın.
