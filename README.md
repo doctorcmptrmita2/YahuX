@@ -89,3 +89,7 @@ Telefondan veya masaüstünden görevlere, model etkinliğine, test durumuna ve 
 ### Telefon görevlerini otomatik eşitleme
 
 Görev vermeden önce yerel klasörü açın ve **YahuX: Panel projesini eşleştir** komutunu kullanın. Bilgisayar kapalıyken VDS üzerinde testleri geçen ardışık değişiklikler birikir. VS Code açıldığında eklenti bunları SSH üzerinden alır. [macOS oturum açma ayarı ve çakışma yönetimi](dashboard/README.md#telefondan-verilen-görevleri-mace-aktarma)
+
+### Sıralı geliştirme
+
+Eşleşmiş projeye telefondan arka arkaya görev gönderebilirsiniz. [Panel kuyruğu](dashboard/README.md#görev-kuyruğu) çalışan dahil sekiz işi kabul eder. Sonraki iş öncekinin test edilmiş kodunu kullanır. Bilgisayar tekrar bağlandığında son başarılı sürüm tek seferde eşitlenir. Sunucu yeniden başlarsa bellekte bekleyen görevleri tekrar gönderin.

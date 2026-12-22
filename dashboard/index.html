@@ -42,7 +42,7 @@
           <button class="primary" id="add">＋ Yeni görev</button>
         </div>
         <div class="metrics">
-          <div>Çalışıyor<b id="active"></b></div>
+          <div>Açık görev<b id="active"></b></div>
           <div>Başarılı<b id="passed"></b></div>
           <div>Model çağrısı<b id="count"></b></div>
           <div>Bildirilen ücret<b id="cost"></b></div>
@@ -52,7 +52,7 @@
           <section class="rail">
             <div class="tabs">
               <button id="all" aria-pressed="true">Tümü</button
-              ><button id="live" aria-pressed="false">Çalışanlar</button>
+              ><button id="live" aria-pressed="false">Açık işler</button>
             </div>
             <div id="jobs"></div>
           </section>
@@ -96,9 +96,11 @@
               required
           /></label>
           <p>
-            Görev ve kod model sağlayıcılarına gider. Anahtar işlem belleğinde
-            kullanılır. En fazla 24 çağrı ve 3 düzeltme turu. Bildirilen ücret
-            0,35 USD’ye ulaşırsa yeni istekler durur. Son istek sınırı aşabilir.
+            En fazla 8 görev sırayla işlenir. Aynı projede önceki iş başarısız
+            olursa zincir durur. Görev ve kod model sağlayıcılarına gider.
+            Anahtar sırada ve çalışma sırasında işlem belleğinde kullanılır. En
+            fazla 24 çağrı ve 3 düzeltme turu. Bildirilen ücret 0,35 USD’ye
+            ulaşırsa yeni istekler durur. Son istek sınırı aşabilir.
           </p>
         </div>
         <p id="error" role="alert"></p>

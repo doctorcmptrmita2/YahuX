@@ -41,6 +41,8 @@ function summary(id, s, prev = {}) {
     mobile: !!prev.mobile,
     epoch: prev.epoch,
     source: prev.source,
+    previous: prev.previous,
+    runningAt: prev.runningAt,
   }
 }
 function record(id, state) {

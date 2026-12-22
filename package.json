@@ -2,7 +2,7 @@
   "name": "yahux",
   "displayName": "YahuX",
   "publisher": "yahux-local",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "OpenRouter ile çok modelli yazılım atölyesi",
   "engines": {
     "vscode": "^1.100.0"
@@ -121,7 +121,7 @@
     }
   },
   "scripts": {
-    "test": "node --test test.js dashboard/test.cjs mobile-test.cjs"
+    "test": "node --test test.js dashboard/test.cjs dashboard/queue-test.cjs mobile-test.cjs"
   },
   "activationEvents": [
     "onStartupFinished"

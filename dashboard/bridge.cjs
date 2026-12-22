@@ -3,7 +3,7 @@ const fs = require('node:fs'),
   net = require('node:net'),
   crypto = require('node:crypto')
 const { spawn, spawnSync } = require('node:child_process')
-const { data, root, write, summary, record } = require('./summary.cjs')
+const { data, root, write, record } = require('./summary.cjs')
 const socket = '/run/yahux-bridge/jobs.sock'
 const history = data + '/history/',
   projects = data + '/projects/'
@@ -20,7 +20,13 @@ async function handle(m) {
   if (m.op === 'list')
     return {
       projects: fs.readdirSync(projects).filter((n) => /^[\w-]{1,48}$/.test(n)),
-      jobs: list().slice(0, 100),
+      jobs: list()
+        .slice(0, 100)
+        .map((j, i, rows) =>
+          j.queued
+            ? { ...j, position: rows.slice(i).filter((x) => x.queued).length }
+            : j,
+        ),
     }
   if (m.op === 'result' && valid(m.id)) {
     const entry = read(history + m.id)
@@ -43,31 +49,33 @@ async function handle(m) {
         !/^sk-or-[a-zA-Z0-9_-]{16,200}$/.test(m.key)))
   )
     throw Error()
-  if (active.size || list().some((j) => j.mobile && !j.done))
-    return { error: 'Bir panel görevi zaten çalışıyor.' }
-  const { files, lock, epoch } = read(projects + m.project)
-  const id = crypto.randomBytes(16).toString('hex')
+  const response = jobs.add(m)
+  schedule()
+  return response
+}
+const jobs = require('./queue.cjs').queue({
+  list,
+  save: (j) => write(history + j.id, j),
+  readJob: (id) => read(history + id),
+  identify: () => crypto.randomBytes(16).toString('hex'),
+  load: (name) => {
+    const { files, lock, epoch, job } = read(projects + name)
+    return {
+      files,
+      lock,
+      epoch,
+      job,
+      digest: require('../snapshot').manifest(files, lock).digest,
+    }
+  },
+  launch,
+})
+function schedule() {
+  jobs.tick().catch(() => console.error('Queue unavailable'))
+}
+async function launch(id, m, { files, lock }) {
   active.add(id)
   try {
-    write(
-      history + id,
-      summary(
-        id,
-        { status: 'Sunucuya iletiliyor' },
-        {
-          project: m.project,
-          title:
-            m.checkOnly === true
-              ? 'Test çalıştır'
-              : m.repair
-                ? 'Testleri düzelt'
-                : 'Geliştirme görevi',
-          mobile: true,
-          epoch,
-          source: require('../snapshot').manifest(files, lock).digest,
-        },
-      ),
-    )
     await new Promise((resolve, reject) => {
       const child = spawn(
         '/usr/bin/node',
@@ -103,7 +111,13 @@ async function handle(m) {
 }
 function reconcile() {
   for (const j of list()) {
-    if (j.done || active.has(j.id) || Date.now() - j.updated < 60000) continue
+    if (
+      j.queued ||
+      j.done ||
+      active.has(j.id) ||
+      Date.now() - j.updated < 60000
+    )
+      continue
     const file = root + '/jobs/' + j.id + '/state'
     if (fs.existsSync(file) && read(file).done) record(j.id, read(file))
     else if (
@@ -113,6 +127,8 @@ function reconcile() {
       record(j.id, { done: true, error: true })
   }
 }
+jobs.recover()
+setInterval(schedule, 1000)
 setInterval(reconcile, 30000)
 fs.rmSync(socket, { force: true })
 const server = net.createServer({ allowHalfOpen: true }, (c) => {

@@ -54,6 +54,7 @@ async function api(url, body) {
   return result
 }
 function status(j) {
+  if (j.queued) return 'Sırada · ' + j.position
   return !j.done ? 'Çalışıyor' : j.ok ? 'Başarılı' : 'Durduruldu'
 }
 function row(left, right) {
@@ -108,7 +109,8 @@ function render({ jobs, projects }) {
   box.append(
     el('small', j.project + ' / ' + j.id.slice(0, 8)),
     el('h2', j.title),
-    el('p', j.status || status(j)),
+    el('p', j.queued ? status(j) : j.status || status(j)),
+    ...(j.previous ? [row('Önceki görev', j.previous.slice(0, 8))] : []),
   )
   box.append(
     row(
